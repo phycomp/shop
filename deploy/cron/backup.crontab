@@ -1,0 +1,2 @@
+# Daily SQLite backup at 02:00
+0 2 * * * /app/scripts/backup.sh >> /var/log/qiancheng-backup.log 2>&1
