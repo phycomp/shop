@@ -1,7 +1,8 @@
 # Secrets / local env
 .env
 .env.*
-!.env.example
+# .env.example 已由商城獨立 repo 追蹤；上層白名單 repo 不收設定檔，
+# 故不設 !.env.example 例外（深層 negation 會覆蓋上層忽略規則）。
 
 # Database
 data/*.db
