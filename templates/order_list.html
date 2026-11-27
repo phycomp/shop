@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}我的訂單{% end %}
+{% block content %}
+<h2>我的訂單</h2>
+<ul>
+{% for o in orders %}
+  <li><a href="/order/{{ o['id'] }}">#{{ o['id'] }}</a> - {{ o['status'] }} - NT$ {{ '%.0f' % o['total'] }} ({{ o['created_at'] }})</li>
+{% end %}
+</ul>
+{% end %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}管理後台{% end %}
+{% block content %}
+<h2>管理後台</h2>
+<h3>使用者</h3>
+<table class="table">
+  <tr><th>ID</th><th>帳號</th><th>信仰</th><th>驗證</th><th>T幣</th><th>信賴</th><th>操作</th></tr>
+  {% for u in users %}
+  <tr>
+    <td>{{ u['id'] }}</td><td>{{ u['username'] }}</td><td>{{ u['faith_level'] }}</td>
+    <td>{{ u['faith_verified'] }}</td><td>{{ u['tcoin_balance'] }}</td><td>{{ u['is_trusted_merchant'] }}</td>
+    <td>
+      <form method="post" action="/admin/verify/{{ u['id'] }}">
+        <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+        <select name="level">
+          <option value="devotee">devotee</option>
+          <option value="clergy">clergy</option>
+        </select>
+        <button type="submit">驗證信仰</button>
+      </form>
+    </td>
+  </tr>
+  {% end %}
+</table>
+<h3>商品</h3>
+<ul>
+{% for p in products %}
+  <li>#{{ p['id'] }} {{ p['title'] }} - {{ p['compliance_status'] }} - {{ p['is_active'] }}</li>
+{% end %}
+</ul>
+<a href="/admin/compliance">合規佇列</a>
+{% end %}

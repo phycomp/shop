@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}行程{% end %}
+{% block content %}
+<h2>{{ itinerary['title'] }}</h2>
+<ol>
+{% for s in spots %}
+  <li>{{ s['name'] }} - {{ s.get('address') }} ({{ s.get('lat') }},{{ s.get('lng') }})</li>
+{% end %}
+</ol>
+<p>地圖應用：可將座標餵入 Google Maps / Leaflet。</p>
+{% end %}

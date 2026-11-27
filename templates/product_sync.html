@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}新產品自動更新 · 虔城商城{% end %}
+{% block content %}
+<h1>新產品自動更新至商城</h1>
+<p class="meta">貼上 JSON 陣列；同標題會更新而非重複建立，通過合規後自動廣播至社群。</p>
+<form method="post" action="/api/products/sync" id="sync-form">
+  <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+  <textarea id="sync-items" rows="10" style="width:100%" placeholder='[{"title":"測試商品","price":100,"description":"說明","category":"general"}]'></textarea>
+  <label><input type="checkbox" id="sync-llm" checked> 使用本地 LLM 語意審核</label>
+  <label><input type="checkbox" id="sync-broadcast" checked> 通過後自動社群廣播</label>
+  <button type="submit">同步</button>
+</form>
+<pre id="sync-result"></pre>
+<script>
+document.getElementById('sync-form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var items;
+  try { items = JSON.parse(document.getElementById('sync-items').value); }
+  catch (err) { alert('JSON 格式錯誤：' + err); return; }
+  var r = await fetch('/api/products/sync', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Xsrftoken': '{{ handler.xsrf_token }}'
+    },
+    body: JSON.stringify({
+      items: items,
+      use_llm: document.getElementById('sync-llm').checked,
+      auto_broadcast: document.getElementById('sync-broadcast').checked
+    })
+  });
+  document.getElementById('sync-result').textContent = JSON.stringify(await r.json(), null, 2);
+});
+</script>
+{% end %}

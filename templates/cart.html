@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}購物車{% end %}
+{% block content %}
+<h2>購物車</h2>
+<table class="table">
+  <tr><th>商品</th><th>數量</th><th>單價</th><th>小計</th><th></th></tr>
+  {% for it in items %}
+  <tr>
+    <td>{{ it['title'] }}</td>
+    <td>{{ it['qty'] }}</td>
+    <td>{{ '%.0f' % it['effective_price'] }}</td>
+    <td>{{ '%.0f' % (it['effective_price']*it['qty']) }}</td>
+    <td>
+      <form method="post" action="/cart/remove/{{ it['product_id'] }}">
+        <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+        <button type="submit">移除</button>
+      </form>
+    </td>
+  </tr>
+  {% end %}
+</table>
+<p><strong>總計: NT$ {{ '%.0f' % total }}</strong></p>
+<a href="/checkout" class="btn">結帳</a>
+{% end %}

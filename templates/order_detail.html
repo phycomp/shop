@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}訂單 #{{ order['id'] }}{% end %}
+{% block content %}
+<h2>訂單 #{{ order['id'] }}</h2>
+<p>狀態: {{ order['status'] }} · 付款: {{ order.get('payment_provider') }} · ref: {{ order.get('payment_ref') }}</p>
+<p>總金額: NT$ {{ '%.0f' % order['total'] }}</p>
+<table class="table">
+  <tr><th>商品</th><th>數量</th><th>單價</th></tr>
+  {% for it in order['items'] %}
+  <tr><td>{{ it['title'] }}</td><td>{{ it['qty'] }}</td><td>{{ '%.0f' % it['unit_price'] }}</td></tr>
+  {% end %}
+</table>
+{% if order['status']=='paid' and user and user['id']==order['buyer_id'] %}
+<h3>撰寫評論</h3>
+<form method="post" action="/order/{{ order['id'] }}/review">
+  <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+  {% for it in order['items'] %}
+  <div>
+    <label>{{ it['title'] }} 評分
+      <select name="rating_{{ it['product_id'] }}">
+        {% for r in [5,4,3,2,1] %}<option value="{{ r }}">{{ r }}</option>{% end %}
+      </select>
+    </label>
+    <input name="comment_{{ it['product_id'] }}" placeholder="評論">
+  </div>
+  {% end %}
+  <button type="submit">提交評論</button>
+</form>
+{% end %}
+{% if user and (user['id']==order['buyer_id'] or True) %}
+<form method="post" action="/order/{{ order['id'] }}/status">
+  <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+  <select name="status">
+    {% for s in ['pending','paid','shipped','completed','cancelled','refunded'] %}
+    <option value="{{ s }}" {% if order['status']==s %}selected{% end %}>{{ s }}</option>
+    {% end %}
+  </select>
+  <button type="submit">更新狀態</button>
+</form>
+{% end %}
+{% end %}

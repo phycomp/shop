@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}社群貼文佇列{% end %}
+{% block content %}
+<h2>社群 API 貼文佇列</h2>
+<ul>
+{% for p in posts %}
+  <li>{{ p['platform'] }} - product {{ p['product_id'] }} - {{ p['status'] }} ({{ p['created_at'] }})</li>
+{% end %}
+</ul>
+{% end %}

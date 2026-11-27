@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}稽核軌跡{% end %}
+{% block content %}
+<h2>交易回溯 / 稽核軌跡</h2>
+<table class="table">
+  <tr><th>ID</th><th>行為者</th><th>實體</th><th>動作</th><th>時間</th></tr>
+  {% for l in logs %}
+  <tr>
+    <td>{{ l['id'] }}</td><td>{{ l['actor_id'] }}</td><td>{{ l['entity_type'] }}#{{ l['entity_id'] }}</td>
+    <td>{{ l['action'] }}</td><td>{{ l['created_at'] }}</td>
+  </tr>
+  {% end %}
+</table>
+{% end %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}結帳{% end %}
+{% block content %}
+<h2>結帳</h2>
+<table class="table">
+  {% for it in items %}
+  <tr><td>{{ it['title'] }}</td><td>{{ it['qty'] }}</td><td>{{ '%.0f' % (it['effective_price']*it['qty']) }}</td></tr>
+  {% end %}
+</table>
+<p><strong>總計: NT$ {{ '%.0f' % total }}</strong></p>
+<form method="post" action="/order/place">
+  <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+  <label>付款方式</label>
+  {% module PaymentSelector('mock') %}
+  <button type="submit">確認付款</button>
+</form>
+{% end %}

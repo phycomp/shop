@@ -1,0 +1,26 @@
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# Database
+data/*.db
+data/*.db-*
+data/*.sqlite
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Logs / backups
+*.log
+backups/
+*.tar.gz
+
+# 本機執行產物（由打包程序產生，可重建）
+artifacts/*.b64
+artifacts/chunk-*

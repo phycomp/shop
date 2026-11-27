@@ -1,0 +1,3 @@
+{% for m in messages %}
+<div class="flash flash-{{ m['level'] }}">{{ m['msg'] }}</div>
+{% end %}

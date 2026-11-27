@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}上架商品{% end %}
+{% block content %}
+<h2>{% if product %}編輯商品{% else %}上架商品/服務{% end %}</h2>
+<form method="post">
+  <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+  <label>名稱 <input name="title" value="{{ product['title'] if product else '' }}" required></label>
+  <label>描述 <textarea name="description">{{ product['description'] if product else '' }}</textarea></label>
+  <label>分類
+    <select name="category">
+      {% for c in ['religious','service','food','travel','general'] %}
+      <option value="{{ c }}" {% if product and product.get('category')==c %}selected{% end %}>{{ c }}</option>
+      {% end %}
+    </select>
+  </label>
+  <label>類型
+    <select name="product_type">
+      <option value="product" {% if product and product.get('product_type')=='product' %}selected{% end %}>商品</option>
+      <option value="service" {% if product and product.get('product_type')=='service' %}selected{% end %}>服務</option>
+    </select>
+  </label>
+  <label>價格 <input name="price" type="number" step="0.01" value="{{ product['price'] if product else '' }}" required></label>
+  <label>庫存 <input name="stock" type="number" value="{{ product['stock'] if product else 0 }}"></label>
+  <label>信仰折扣(%) <input name="faith_discount" type="number" step="0.1" value="{{ product['faith_discount'] if product else 0 }}"></label>
+  <label>圖片URL <input name="image_url" value="{{ product.get('image_url','') if product else '' }}"></label>
+  <button type="submit">提交 (AI 審核)</button>
+</form>
+{% end %}

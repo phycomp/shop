@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}登入{% end %}
+{% block content %}
+<h2>登入</h2>
+<form method="post">
+  <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+  <label>帳號 <input name="username" required></label>
+  <label>密碼 <input name="password" type="password" required></label>
+  <button type="submit">登入</button>
+</form>
+<p>沒有帳號？<a href="/register">註冊</a></p>
+{% end %}

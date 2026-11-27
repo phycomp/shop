@@ -1,0 +1,10 @@
+<div class="pay-selector">
+  {% for name, enabled in providers.items() %}
+  <label class="pay-opt">
+    <input type="radio" name="payment_provider" value="{{ name }}"
+           {% if name == selected %}checked{% end %}
+           {% if not enabled %}disabled{% end %}>
+    {{ name }}{% if not enabled %} <small>（未設定金鑰）</small>{% end %}
+  </label>
+  {% end %}
+</div>

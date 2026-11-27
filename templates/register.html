@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}註冊{% end %}
+{% block content %}
+<h2>註冊</h2>
+<form method="post">
+  <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+  <label>帳號 <input name="username" required></label>
+  <label>密碼 <input name="password" type="password" required></label>
+  <label>Email <input name="email" type="email"></label>
+  <label>信仰程度
+    <select name="faith_level">
+      <option value="none">無宗教</option>
+      <option value="seeker">探索者</option>
+      <option value="devotee">虔誠信徒</option>
+      <option value="clergy">神職人員</option>
+    </select>
+  </label>
+  <label>推薦碼(選填) <input name="referral_code"></label>
+  <button type="submit">註冊</button>
+</form>
+{% end %}

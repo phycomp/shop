@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}朝聖旅遊{% end %}
+{% block content %}
+<h2>旅遊規劃 / 素食餐廳 / 名勝古蹟 / 宗廟朝聖</h2>
+<form method="get" class="filter">
+  <select name="type" onchange="this.form.submit()">
+    <option value="">全部</option>
+    <option value="temple" {% if spot_type=='temple' %}selected{% end %}>宗廟</option>
+    <option value="scenic" {% if spot_type=='scenic' %}selected{% end %}>名勝古蹟</option>
+    <option value="restaurant_veg" {% if spot_type=='restaurant_veg' %}selected{% end %}>素食餐廳</option>
+  </select>
+</form>
+<form method="post" action="/travel/itinerary">
+  <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+  <label>行程名稱 <input name="title"></label>
+  <ul>
+  {% for s in spots %}
+    <li>
+      <input type="checkbox" name="spot_id" value="{{ s['id'] }}"> {{ s['name'] }} ({{ s['spot_type'] }}) - {{ s.get('address') }}
+      <br><small>{{ s.get('description') }} · 座標 {{ s.get('lat') }},{{ s.get('lng') }}</small>
+    </li>
+  {% end %}
+  </ul>
+  <button type="submit">建立行程</button>
+</form>
+{% end %}

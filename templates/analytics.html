@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}統計分析{% end %}
+{% block content %}
+<h2>統計分析 (API)</h2>
+<canvas id="salesChart" width="600" height="300"></canvas>
+<canvas id="catChart" width="600" height="300"></canvas>
+<script>
+async function load(kind, canvasId, type){
+  const res = await fetch('/api/analytics?kind='+kind);
+  const data = await res.json();
+  const ctx = document.getElementById(canvasId).getContext('2d');
+  if(kind==='sales'){
+    new Chart(ctx,{type:'bar',data:{labels:data.map(d=>d.ym),datasets:[{label:'營收',data:data.map(d=>d.revenue)},{label:'訂單數',data:data.map(d=>d.orders)}]}});
+  } else if(kind==='categories'){
+    new Chart(ctx,{type:'pie',data:{labels:data.map(d=>d.category||'未分類'),datasets:[{data:data.map(d=>d.revenue)}]}});
+  }
+}
+load('sales','salesChart'); load('categories','catChart');
+</script>
+{% end %}

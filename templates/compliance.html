@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}合規審核{% end %}
+{% block content %}
+<h2>AI 合規審核佇列</h2>
+<ul>
+{% for p in products %}
+  <li>#{{ p['id'] }} {{ p['title'] }} - {{ p['compliance_status'] }}: {{ p.get('compliance_note') }}
+    <form method="post" action="/admin/compliance/{{ p['id'] }}/rerun" style="display:inline">
+      <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+      <button type="submit">重新審核</button>
+    </form>
+  </li>
+{% end %}
+</ul>
+{% end %}

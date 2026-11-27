@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}年度盈餘規劃 · 虔城商城{% end %}
+{% block content %}
+<h1>年度 Revenue / 盈利規劃</h1>
+<p class="meta">
+  試算結果為<b>假說</b>：參數尚無官方或財務來源佐證，不得視為實績。
+  {{ plan['evidence'] }}
+</p>
+
+<h2>年度試算</h2>
+<div>
+  {% module KpiCard('年度 GMV', '%.0f' % plan['annual']['gmv'], '目標值') %}
+  {% module KpiCard('平台營收', '%.0f' % plan['annual']['revenue'], 'GMV × take rate') %}
+  {% module KpiCard('支付手續費', '%.0f' % plan['annual']['payment_fee'], 'GMV × payment fee') %}
+  {% module KpiCard('年度淨利', '%.0f' % plan['annual']['profit'], '扣除固定與變動成本') %}
+  {% module KpiCard('損平月 GMV', '%.0f' % plan['annual']['break_even_monthly_gmv'] if plan['annual']['break_even_monthly_gmv'] else 'N/A', '固定成本 ÷ 費率差') %}
+</div>
+
+<h2>調整假設</h2>
+<form method="post" action="/revenue">
+  <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+  <label>年度 GMV <input name="gmv" value="{{ defaults['gmv'] }}"></label>
+  <label>Take rate <input name="take_rate" step="0.001" value="{{ defaults['take_rate'] }}"></label>
+  <label>支付費率 <input name="payment_fee_rate" step="0.001" value="{{ defaults['payment_fee_rate'] }}"></label>
+  <label>月固定成本 <input name="fixed_cost_monthly" value="{{ defaults['fixed_cost_monthly'] }}"></label>
+  <label>月變動成本 <input name="variable_cost_monthly" value="{{ defaults['variable_cost_monthly'] }}"></label>
+  <label>月數 <input name="months" value="{{ defaults['months'] }}"></label>
+  <button type="submit">重新試算</button>
+</form>
+
+<h2>逐月試算</h2>
+<table>
+  <tr><th>月</th><th>GMV</th><th>營收</th><th>支付費</th><th>成本</th><th>當月損益</th><th>累計損益</th></tr>
+  {% for r in plan['monthly'] %}
+  <tr>
+    <td>{{ r['month'] }}</td>
+    <td>{{ '%.0f' % r['gmv'] }}</td>
+    <td>{{ '%.0f' % r['revenue'] }}</td>
+    <td>{{ '%.0f' % r['payment_fee'] }}</td>
+    <td>{{ '%.0f' % r['cost'] }}</td>
+    <td>{{ '%.0f' % r['profit'] }}</td>
+    <td>{{ '%.0f' % r['cumulative_profit'] }}</td>
+  </tr>
+  {% end %}
+</table>
+
+<h2>實際營收與毛利（歷史）</h2>
+<table>
+  <tr><th>月份</th><th>訂單</th><th>營收</th><th>毛利</th><th>淨利（扣固定成本）</th></tr>
+  {% for r in history %}
+  <tr>
+    <td>{{ r['ym'] }}</td><td>{{ r['orders'] }}</td>
+    <td>{{ '%.0f' % r['revenue'] }}</td>
+    <td>{{ '%.0f' % r['gross_profit'] }}</td>
+    <td>{{ '%.0f' % r['net_profit'] }}</td>
+  </tr>
+  {% end %}
+</table>
+<p class="meta">歷史訂單缺成本欄位，平台費以費率估算，同樣屬假說。</p>
+
+<h2>未來三個月預測（線性迴歸）</h2>
+<p>{{ ', '.join(['%.0f' % v for v in forecast]) }}</p>
+<p><a href="/analytics">回到分析頁</a></p>
+{% end %}

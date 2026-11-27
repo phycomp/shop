@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}首頁 - 虔城商城{% end %}
+{% block content %}
+<h1>虔城宗教信徒商城</h1>
+<p>具有宗教信仰的優勢：已驗證信徒可上架商品、經營自有品牌，並享有商品上架優惠。一般訪客亦可瀏覽與購買。</p>
+<div class="grid">
+{% for p in products %}
+  {% module ProductCard(p) %}
+{% end %}
+</div>
+{% end %}

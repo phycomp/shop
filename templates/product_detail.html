@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ product['title'] }}{% end %}
+{% block content %}
+<div class="detail">
+  {% if product.get('image_url') %}<img src="{{ product['image_url'] }}" class="detail-img">{% end %}
+  <h2>{{ product['title'] }}</h2>
+  <p class="meta">{{ product.get('category') }} · {{ product.get('product_type') }} · 賣家 {{ product.get('seller_name') }}</p>
+  <p class="price">NT$ {{ '%.0f' % product['price'] }}</p>
+  {% if product.get('faith_discount') %}<p class="discount">信仰折扣 {{ product['faith_discount'] }}%</p>{% end %}
+  <p>{{ product.get('description') }}</p>
+  <p>庫存: {{ product.get('stock') }} · 合規狀態: {{ product.get('compliance_status') }}</p>
+  <form method="post" action="/cart/add/{{ product['id'] }}">
+    <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+    <input type="number" name="qty" value="1" min="1">
+    <button type="submit">加入購物車</button>
+  </form>
+  {% if user and user['id']==product['seller_id'] %}
+    <a href="/product/{{ product['id'] }}/edit">編輯</a>
+    <form method="post" action="/social/broadcast/{{ product['id'] }}" style="display:inline">
+      <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+      <button type="submit">廣播到社群</button>
+    </form>
+  {% end %}
+</div>
+<h3>評論</h3>
+{% for r in reviews %}
+  <div class="review">
+    <strong>{{ r['buyer_name'] }}</strong> ⭐{{ r['rating'] }}
+    <p>{{ r.get('comment') }}</p>
+  </div>
+{% end %}
+{% end %}

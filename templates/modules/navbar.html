@@ -1,0 +1,29 @@
+<nav class="navbar">
+  <a class="brand" href="/">虔城商城</a>
+  <div class="nav-links">
+    <a href="/products">商品</a>
+    <a href="/travel">朝聖旅遊</a>
+    <a href="/analytics">統計</a>
+    <a href="/revenue">盈餘規劃</a>
+    <a href="/chat">AI 助理</a>
+    <a href="/social/posts">社群</a>
+    <a href="/audit">稽核</a>
+    {% if user %}
+      <a href="/cart">購物車 {% module CartBadge(user) %}</a>
+      <a href="/orders">我的訂單</a>
+      <a href="/product/new">上架商品</a>
+      <a href="/products/sync">自動更新</a>
+      {% module FaithBadge(user) %}
+      {% if user.get('is_trusted_merchant') %}<span class="badge">信賴商家</span>{% end %}
+      <span class="tcoin">T幣: {{ user.get('tcoin_balance',0) }}</span>
+      <a href="/admin">管理</a>
+      <form method="post" action="/logout" class="logout-form">
+        <input type="hidden" name="_xsrf" value="{{ handler.xsrf_token }}">
+        <button type="submit">登出 ({{ user['username'] }})</button>
+      </form>
+    {% else %}
+      <a href="/login">登入</a>
+      <a href="/register">註冊</a>
+    {% end %}
+  </div>
+</nav>
