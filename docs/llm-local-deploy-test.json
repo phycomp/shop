@@ -1,0 +1,54 @@
+{
+  "tested_at": "2026-11-27T16:05:00+08:00",
+  "goal": "將商城 LLM 後端佈署於本機並驗證端點與併發",
+  "decision": "qiskit-granite 作為本機商城 LLM 後端（glm52 300s 全逾時、inkling-mini 缺 GGUF 皆已排除）",
+  "components": {
+    "llm_engine": {
+      "type": "llama.cpp b12803 llama-server",
+      "script": "/home/sam/opencode-work/quantum-llm/serve.sh",
+      "launch": "setsid nohup env PORT=8002 CTX=8192 NGL=24 ./serve.sh > serve-local-mall.log 2>&1 < /dev/null & disown",
+      "model": "granite-3.3-8b-qiskit.Q4_K_M.gguf (4.7G)",
+      "alias": "qiskit-granite",
+      "endpoint": "http://127.0.0.1:8002/v1",
+      "load_time_sec": 34,
+      "health": 200,
+      "models": 200
+    },
+    "mall_app": {
+      "entry": "/home/sam/商城/app.py",
+      "launch": "setsid nohup bash -c 'set -a; source .env; set +a; exec python3 app.py' > logs/app-local-llm.log 2>&1 < /dev/null & disown",
+      "port": 8888,
+      "pid": 33690,
+      "env_file": "/home/sam/商城/.env (chmod 600, COOKIE_SECRET 64-hex 隨機，無金流金鑰)",
+      "config": {
+        "APP_ENV": "production",
+        "DEBUG": "0",
+        "LLM_BASE_URL": "http://127.0.0.1:8002/v1",
+        "LLM_MODEL": "qiskit-granite",
+        "LLM_API_STYLE": "auto",
+        "LLM_TIMEOUT_SEC": 120,
+        "LLM_MAX_TOKENS": 128
+      }
+    }
+  },
+  "tests": [
+    {"name": "GET /health", "result": 200, "detail": "db=true"},
+    {"name": "GET /api/llm/status", "result": 200, "detail": "model=qiskit-granite, api_style=openai, base_url=http://127.0.0.1:8002/v1, max_tokens=128"},
+    {"name": "GET /chat", "result": 200, "detail": "3522 bytes"},
+    {"name": "POST /api/llm/chat（無 xsrf）", "result": 403, "detail": "xsrf_cookies=True 正確阻擋；需從 /login 取得 _xsrf cookie"},
+    {"name": "POST /api/llm/chat（帶 xsrf + messages 格式）", "result": 200, "elapsed_sec": 1.885, "detail": "ok=true, reply=OK, model=qiskit-granite, api_style=openai"},
+    {"name": "併發 4 POST /api/llm/chat", "result": "4/4 200", "total_elapsed_sec": 0.853, "detail": "全部 ok=true reply=OK；app log 顯示 394~844ms"}
+  ],
+  "unit_tests": {
+    "command": "python3 -m pytest tests/test_http.py tests/test_basic.py -q",
+    "result": "18 passed, 17 subtests passed in 0.55s",
+    "note": "完整 tests/ 會被 test_e2e_new_features_script.py 的 collection 錯誤中斷（需外部 server + webhook key + 種子帳號），與 LLM 部署無關"
+  },
+  "conclusion": "本機商城 LLM 後端部署成功：qiskit-granite 經 OpenAI 相容層接入，單一問答 1.885s、併發 4 全成功、安全與 unit 測試全綠。",
+  "caveats": [
+    "qiskit-granite 輸出簡短（OK），domain 問題需 RAG／模擬器交叉核對",
+    "本機背景服務可能被 server restart 殺掉，需以 setsid nohup 常駐",
+    "xsrf_cookies=True：客戶端需先 GET /login 取得 _xsrf cookie，再帶 X-XSRFToken header",
+    "box.simular.ai 部署仍為 LLM_BASE_URL=http://127.0.0.1:11434（無 Ollama），本機設定未覆蓋 box"
+  ]
+}

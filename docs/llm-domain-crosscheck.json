@@ -1,0 +1,288 @@
+{
+  "tested_at": "2026-11-27T16:16:31+0800",
+  "model": "qiskit-granite",
+  "endpoint": "http://127.0.0.1:8002/v1/chat/completions",
+  "method": "Qiskit Aer／Statevector 實際計算 + 本地 RAG 知識庫佐證，逐題比對 LLM 回答",
+  "ground_truth": {
+    "bell_probability": {
+      "method": "AerSimulator shots=8192",
+      "counts": {
+        "11": 4102,
+        "00": 4090
+      },
+      "probabilities": {
+        "11": 0.5007,
+        "00": 0.4993
+      },
+      "expected": {
+        "00": 0.5,
+        "11": 0.5
+      }
+    },
+    "ghz_probability": {
+      "method": "Statevector.probabilities_dict",
+      "probabilities": {
+        "000": 0.5,
+        "111": 0.5
+      },
+      "expected": {
+        "000": 0.5,
+        "111": 0.5
+      }
+    },
+    "rz_phase_z_measure": {
+      "method": "Statevector.probabilities_dict",
+      "probabilities": {
+        "0": 0.5,
+        "1": 0.5
+      },
+      "expected": {
+        "0": 0.5,
+        "1": 0.5
+      },
+      "note": "RZ 只改相位，Z 基底測量機率不變"
+    }
+  },
+  "results": [
+    {
+      "id": "bell_probability",
+      "topic": "Bell 態測量機率",
+      "prompt": "對 |0⟩ 做 Hadamard 後接 CNOT(control=0, target=1)，在 Z 基底測量兩個 qubit。得到 00 與 11 的機率各是多少？請先給出精確數字，再給一句理由。",
+      "ground_truth": {
+        "method": "AerSimulator shots=8192",
+        "counts": {
+          "11": 4102,
+          "00": 4090
+        },
+        "probabilities": {
+          "11": 0.5007,
+          "00": 0.4993
+        },
+        "expected": {
+          "00": 0.5,
+          "11": 0.5
+        }
+      },
+      "llm_answer": "0.25, 0.75\n\n這是因為 Hadamard 門將 |0⟩ 轉換為 (|0⟩ + |1⟩)/√2，CNOT 門將 |01⟩ 轉換為 |01⟩，CNOT 門將 |11⟩ 轉換為 |10⟩。在 Z 基底測量，|00⟩ 和 |10⟩ 的確定狀態，因此 |00⟩ 的測量確定狀態的機率為 (|0⟩ + |1⟩)/√2 的平方，即 0.25。|11⟩ 的測量確定狉的機率為 (|0⟩ - |1⟩)/√2 的平方，即 0.75。\n\n請注意，這是基於對 |0⟩ 做 Hadamard 後接 CNOT(control=0, target=1) 的圖示的結果。如果 CNOT 的控制 qubit 是 1，結果會不同。\n\n這是基於對 |0⟩ 做 Hadamard 後接 CNOT(control=0, target=1) 的圖示的結果。如果 CNOT 的控制 qubit 是 1，結果會不同。\n\n這是基於對 |0⟩ 做 Hadamard 後接 CNOT(control=0, target=1) 的圖示的結果。如果 CNOT 的控制 qubit 是 1，結果會不同。\n\n這是基於對 |0⟩ 做 Hadamard 後接 CNOT(control=0, target=1) 的圖示的結果。如果 CNOT 的控制 qubit 是 1，結果會不同。\n\n這是基於對 |0⟩ 做 Hadamard 後接 CNOT(contro",
+      "llm_meta": {
+        "elapsed_s": 37.19,
+        "finish_reason": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 145,
+          "total_tokens": 657,
+          "prompt_tokens_details": {
+            "cached_tokens": 144
+          }
+        }
+      },
+      "matched": false,
+      "rag_support": [
+        {
+          "file": "/home/sam/量子/qskt/Qiskit進階範例.md",
+          "line": 106,
+          "keyword": "Bell",
+          "excerpt": "* **原因**：這形成了 Bell State。因為位元間強烈相關，單看一個位元時它處於「最大混合態」，資訊不再存在於單個位元的向量中。"
+        },
+        {
+          "file": "/home/sam/量子/qskt/Qiskit進階範例.md",
+          "line": 1,
+          "keyword": "糾纏",
+          "excerpt": "在 Qiskit 1.x 中，針對多位元（Multi-qubit）的視覺化，最直觀的工具是 **`plot_bloch_multivector`**（顯示多個獨立的 Bloch 球）以及 **`plot_state_qsphere`**（顯"
+        },
+        {
+          "file": "/home/sam/量子/qskt/Qiskit進階範例.md",
+          "line": 33,
+          "keyword": "CNOT",
+          "excerpt": "\"CNOT (0->1)\", \"CNOT (1->2)\", \"CNOT (0->2)\","
+        }
+      ]
+    },
+    {
+      "id": "ghz_probability",
+      "topic": "3-qubit GHZ 態",
+      "prompt": "電路為 H(0)、CX(0,1)、CX(1,2)，三個 qubit 都在 Z 基底測量。得到 000 與 111 的機率各是多少？請先給精確數字。",
+      "ground_truth": {
+        "method": "Statevector.probabilities_dict",
+        "probabilities": {
+          "000": 0.5,
+          "111": 0.5
+        },
+        "expected": {
+          "000": 0.5,
+          "111": 0.5
+        }
+      },
+      "llm_answer": "0.5739：000 的機率。0.4261：111 的機率。\n\n這是由於電路的操作對於 Z 基底的狀態是不變的，因此測量結果的概率分佈與電路的操作無關。在這個電路中，000 和 111 是唯一的基底狀態，因此這兩個狀態的概率之和為 1。由於電路的操作對於 Z 基底的狀態是不變的，因此測量結果的概率分佈與電路的操作無關。因此，000 和 111 的機率分別為 0.5739 和 0.4261。\n\n這可以通過使用 Qiskit 來模擬來驗證。以下是相應的 Python 代碼：\n\n```python\nfrom qiskit import QuantumCircuit\nfrom qiskit.quantum_info import Statevector\nfrom qiskit.visualization import plot_histogram\nfrom qiskit.transpiler.preset_passmanagers import generate_preset_passmanager\nfrom qiskit_aer import AerSimulator\n\n# 建立電路\nqc = QuantumCircuit(3)\nqc.h(0)\nqc.cx(0, 1)\nqc.cx(1, 2)\n\n# 使用 AerSimulator 模擬電路\npm = generate_preset_pas",
+      "llm_meta": {
+        "elapsed_s": 41.68,
+        "finish_reason": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 136,
+          "total_tokens": 648,
+          "prompt_tokens_details": {
+            "cached_tokens": 68
+          }
+        }
+      },
+      "matched": false,
+      "rag_support": [
+        {
+          "file": "/home/sam/量子/qskt/Qiskit進階範例.md",
+          "line": 1,
+          "keyword": "糾纏",
+          "excerpt": "在 Qiskit 1.x 中，針對多位元（Multi-qubit）的視覺化，最直觀的工具是 **`plot_bloch_multivector`**（顯示多個獨立的 Bloch 球）以及 **`plot_state_qsphere`**（顯"
+        },
+        {
+          "file": "/home/sam/量子/qskt/Qiskit進階範例.md",
+          "line": 1,
+          "keyword": "多位元",
+          "excerpt": "在 Qiskit 1.x 中，針對多位元（Multi-qubit）的視覺化，最直觀的工具是 **`plot_bloch_multivector`**（顯示多個獨立的 Bloch 球）以及 **`plot_state_qsphere`**（顯"
+        }
+      ]
+    },
+    {
+      "id": "rz_phase_z_measure",
+      "topic": "RZ 相位閘與 Z 基底測量",
+      "prompt": "從 |+⟩ = (|0⟩+|1⟩)/√2 開始，套用 RZ(π/2)，然後在 Z 基底測量。得到 0 與 1 的機率各是多少？一句話說明原因。",
+      "ground_truth": {
+        "method": "Statevector.probabilities_dict",
+        "probabilities": {
+          "0": 0.5,
+          "1": 0.5
+        },
+        "expected": {
+          "0": 0.5,
+          "1": 0.5
+        },
+        "note": "RZ 只改相位，Z 基底測量機率不變"
+      },
+      "llm_answer": "0 的機率為 1/2，1 的機率為 1/2。因為 RZ(π/2) 在 Z 基底下是證明，將 |+⟩ 轉換為 |0⟩ 或 |1⟩ 的等概率參數。",
+      "llm_meta": {
+        "elapsed_s": 5.42,
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 68,
+          "prompt_tokens": 140,
+          "total_tokens": 208,
+          "prompt_tokens_details": {
+            "cached_tokens": 139
+          }
+        }
+      },
+      "matched": true,
+      "rag_support": [
+        {
+          "file": "/home/sam/量子/qskt/Qiskit進階範例.md",
+          "line": 1,
+          "keyword": "Bloch",
+          "excerpt": "在 Qiskit 1.x 中，針對多位元（Multi-qubit）的視覺化，最直觀的工具是 **`plot_bloch_multivector`**（顯示多個獨立的 Bloch 球）以及 **`plot_state_qsphere`**（顯"
+        },
+        {
+          "file": "/home/sam/量子/qskt/Qiskit進階範例.md",
+          "line": 1,
+          "keyword": "相位",
+          "excerpt": "在 Qiskit 1.x 中，針對多位元（Multi-qubit）的視覺化，最直觀的工具是 **`plot_bloch_multivector`**（顯示多個獨立的 Bloch 球）以及 **`plot_state_qsphere`**（顯"
+        }
+      ]
+    },
+    {
+      "id": "qiskit_circuit_syntax",
+      "topic": "Qiskit 2.x Bell 電路語法",
+      "prompt": "用 Qiskit 2.x 寫一個建立 2-qubit Bell 態並在 Z 基底測量的 Python 電路。只回可執行的 Python 程式碼，不要解釋。",
+      "ground_truth": {
+        "required_tokens": [
+          "QuantumCircuit",
+          "h(0)",
+          "cx(0",
+          "measure"
+        ]
+      },
+      "llm_answer": "```python\nfrom qiskit import QuantumCircuit\nfrom qiskit.circuit.library import HGate, RYGate\n\nqc = QuantumCircuit(2)\nqc.h(0)\nqc.cx(0, 1)\nqc.measure_all()\n\n# 在 Z 基底測量\nqc.append(RYGate(2 * 2 * 2), [0])\nqc.append(RYGate(2 * 2 * 2), [1])\n```\n\n這個程式碼建立了一個 2-qubit Bell 態電路，並在 Z 基底測量。它使用 HGate 和 RYGate 來實現 Bell 態，並在測量之前應用 RYGate 以在 Z 基底測量。請注意，這個程式碼使用 Qiskit 2.x 語法。\n\n請注意，RYGate 的角度在這個例子中是 2 * 2 * 2，這是為了在 Z 基底測量。在實際應用中，您可能需要調整這個角度以適應您的需求。\n\n這個程式碼沒有包含模擬或執行電路的步驟，因為問題只是要求建立電路。如果您需要模擬或執行電路，您可以添加 Qiskit 的模擬器或後端來完成這些步驟。\n\n```python\nfrom qiskit_aer import AerSimulator\nfrom qiskit.visualization import plot_histog",
+      "llm_meta": {
+        "elapsed_s": 41.98,
+        "finish_reason": "length",
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 130,
+          "total_tokens": 642,
+          "prompt_tokens_details": {
+            "cached_tokens": 68
+          }
+        }
+      },
+      "matched": true,
+      "rag_support": [
+        {
+          "file": "/home/sam/量子/qskt/Qiskit進階範例.md",
+          "line": 11,
+          "keyword": "QuantumCircuit",
+          "excerpt": "from qiskit import QuantumCircuit"
+        },
+        {
+          "file": "/home/sam/量子/qskt/Qiskit進階範例.md",
+          "line": 205,
+          "keyword": "measure",
+          "excerpt": "qc.measure(0, cr_a)"
+        },
+        {
+          "file": "/home/sam/量子/qskt/Qiskit進階範例.md",
+          "line": 106,
+          "keyword": "Bell",
+          "excerpt": "* **原因**：這形成了 Bell State。因為位元間強烈相關，單看一個位元時它處於「最大混合態」，資訊不再存在於單個位元的向量中。"
+        }
+      ]
+    },
+    {
+      "id": "quantization_vs_qubit",
+      "topic": "模型量化 vs 量子位元",
+      "prompt": "一句話說明：把模型權重做 4-bit 量化，與量子計算的 qubit，是不是同一件事？先回答「是」或「不是」，再給一句理由。",
+      "ground_truth": {
+        "answer": "不是"
+      },
+      "llm_answer": "不是。模型權重的量化與量子計算的qubit是不同的概念。模型權重的量化是指將模型權重數值量化為有限的數值，通常是用來減少模型的複雜性和計算資源需求。而量子計算的qubit是量子計算機的基本單位，它們用來表示和操作量子狀態。模型權重的量化和qubit的數量是獨立的，模型權重的量化可以對qubit的數量無影響。",
+      "llm_meta": {
+        "elapsed_s": 11.47,
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 140,
+          "prompt_tokens": 130,
+          "total_tokens": 270,
+          "prompt_tokens_details": {
+            "cached_tokens": 129
+          }
+        }
+      },
+      "matched": true,
+      "rag_support": [
+        {
+          "file": "/home/sam/量子/qskt/Qiskit進階範例.md",
+          "line": 1,
+          "keyword": "qubit",
+          "excerpt": "在 Qiskit 1.x 中，針對多位元（Multi-qubit）的視覺化，最直觀的工具是 **`plot_bloch_multivector`**（顯示多個獨立的 Bloch 球）以及 **`plot_state_qsphere`**（顯"
+        },
+        {
+          "file": "/home/sam/opencode-work/quantum-llm/SYSTEM_PROMPT.md",
+          "line": 4,
+          "keyword": "量化",
+          "excerpt": "1. 區分「模型量化（4-bit / GGUF / AWQ）」與「量子位元 qubit」；兩者不是同一件事。"
+        },
+        {
+          "file": "/home/sam/opencode-work/quantum-llm/SYSTEM_PROMPT.md",
+          "line": 4,
+          "keyword": "qubit",
+          "excerpt": "1. 區分「模型量化（4-bit / GGUF / AWQ）」與「量子位元 qubit」；兩者不是同一件事。"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "matched": 3,
+    "mismatched": 2,
+    "truncated": 3
+  },
+  "conclusion": "2 題不一致：LLM 回答不可直接當作 domain 結論，必須交叉核對",
+  "rescore_note": "以修正後評分邏輯離線重算：0.5 加 digit boundary、移除 bool(gt) 短路"
+}

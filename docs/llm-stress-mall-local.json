@@ -1,0 +1,439 @@
+{
+  "tested_at": "2026-11-27T16:23:41+08:00",
+  "target": "透過商城 /api/llm/chat → 本地 qiskit-granite（llama.cpp llama-server 8002）",
+  "config": {
+    "mall_base_url": "http://127.0.0.1:8888",
+    "endpoint": "POST /api/llm/chat",
+    "upstream": "http://127.0.0.1:8002/v1（由商城設定讀取，未直接請求）",
+    "model": "qiskit-granite",
+    "api_style": "openai",
+    "max_tokens": 128,
+    "xsrf_required": true,
+    "xsrf_source": "GET /login → cookie _xsrf → header X-XSRFToken",
+    "payload_shape": "messages[{role,content}]",
+    "prompt": "只回覆 OK",
+    "timeout_seconds_per_request": 180.0,
+    "levels": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "requests_per_slot": 8,
+    "preflight": {
+      "health": 200,
+      "llm_status": 200
+    },
+    "secret_values_included": false
+  },
+  "levels": [
+    {
+      "label": "concurrency-1",
+      "concurrency": 1,
+      "requests": 8,
+      "wall_seconds": 1.5613,
+      "throughput_rps": 5.124,
+      "success": 8,
+      "failed": 0,
+      "ok_ratio": 1.0,
+      "http_status_counts": {
+        "200": 8
+      },
+      "reply_nonempty_count": 8,
+      "latency_seconds": {
+        "min": 0.1412,
+        "avg": 0.195,
+        "p50": 0.1583,
+        "p95": 0.3334,
+        "p99": 0.3551,
+        "max": 0.3605,
+        "per_request": [
+          0.3605,
+          0.2831,
+          0.1566,
+          0.1446,
+          0.148,
+          0.1412,
+          0.16,
+          0.1659
+        ]
+      },
+      "errors": [],
+      "sample_reply": "",
+      "resources": {
+        "before": {
+          "at": "2026-11-27T16:23:22+08:00",
+          "llm_pid": 31192,
+          "llm_rss_kb": 3283484,
+          "llm_rss_mib": 3206.5,
+          "app_pid": 33690,
+          "app_rss_kb": 36920,
+          "app_rss_mib": 36.1,
+          "gpu_vram_used_mib": 4186
+        },
+        "after": {
+          "at": "2026-11-27T16:23:24+08:00",
+          "llm_pid": 31192,
+          "llm_rss_kb": 3283492,
+          "llm_rss_mib": 3206.5,
+          "app_pid": 33690,
+          "app_rss_kb": 36920,
+          "app_rss_mib": 36.1,
+          "gpu_vram_used_mib": 4186
+        },
+        "during_peaks": {
+          "sample_count": 1,
+          "sample_interval_sec": 1.0,
+          "llm_rss_peak_mib": 3206.5,
+          "app_rss_peak_mib": 36.1,
+          "gpu_vram_peak_mib": 4186
+        }
+      }
+    },
+    {
+      "label": "concurrency-2",
+      "concurrency": 2,
+      "requests": 16,
+      "wall_seconds": 2.4927,
+      "throughput_rps": 6.419,
+      "success": 16,
+      "failed": 0,
+      "ok_ratio": 1.0,
+      "http_status_counts": {
+        "200": 16
+      },
+      "reply_nonempty_count": 16,
+      "latency_seconds": {
+        "min": 0.1645,
+        "avg": 0.302,
+        "p50": 0.31,
+        "p95": 0.3198,
+        "p99": 0.3228,
+        "max": 0.3235,
+        "per_request": [
+          0.1645,
+          0.3175,
+          0.3037,
+          0.3086,
+          0.3098,
+          0.3107,
+          0.3121,
+          0.3042,
+          0.3018,
+          0.3063,
+          0.3076,
+          0.3146,
+          0.3235,
+          0.3186,
+          0.3177,
+          0.3102
+        ]
+      },
+      "errors": [],
+      "sample_reply": "",
+      "resources": {
+        "before": {
+          "at": "2026-11-27T16:23:24+08:00",
+          "llm_pid": 31192,
+          "llm_rss_kb": 3283492,
+          "llm_rss_mib": 3206.5,
+          "app_pid": 33690,
+          "app_rss_kb": 36920,
+          "app_rss_mib": 36.1,
+          "gpu_vram_used_mib": 4186
+        },
+        "after": {
+          "at": "2026-11-27T16:23:26+08:00",
+          "llm_pid": 31192,
+          "llm_rss_kb": 3283496,
+          "llm_rss_mib": 3206.5,
+          "app_pid": 33690,
+          "app_rss_kb": 36920,
+          "app_rss_mib": 36.1,
+          "gpu_vram_used_mib": 4186
+        },
+        "during_peaks": {
+          "sample_count": 2,
+          "sample_interval_sec": 1.0,
+          "llm_rss_peak_mib": 3206.5,
+          "app_rss_peak_mib": 36.1,
+          "gpu_vram_peak_mib": 4186
+        }
+      }
+    },
+    {
+      "label": "concurrency-4",
+      "concurrency": 4,
+      "requests": 32,
+      "wall_seconds": 4.9419,
+      "throughput_rps": 6.475,
+      "success": 32,
+      "failed": 0,
+      "ok_ratio": 1.0,
+      "http_status_counts": {
+        "200": 32
+      },
+      "reply_nonempty_count": 32,
+      "latency_seconds": {
+        "min": 0.175,
+        "avg": 0.5895,
+        "p50": 0.6104,
+        "p95": 0.6522,
+        "p99": 0.653,
+        "max": 0.6531,
+        "per_request": [
+          0.175,
+          0.3247,
+          0.4806,
+          0.6317,
+          0.6118,
+          0.6178,
+          0.6126,
+          0.6115,
+          0.6048,
+          0.5977,
+          0.5993,
+          0.6051,
+          0.6087,
+          0.6123,
+          0.6111,
+          0.6518,
+          0.6528,
+          0.6515,
+          0.6531,
+          0.6095,
+          0.6097,
+          0.6072,
+          0.6063,
+          0.6052,
+          0.609,
+          0.6184,
+          0.6211,
+          0.6228,
+          0.6222,
+          0.6116,
+          0.6073,
+          0.6007
+        ]
+      },
+      "errors": [],
+      "sample_reply": "",
+      "resources": {
+        "before": {
+          "at": "2026-11-27T16:23:26+08:00",
+          "llm_pid": 31192,
+          "llm_rss_kb": 3283496,
+          "llm_rss_mib": 3206.5,
+          "app_pid": 33690,
+          "app_rss_kb": 36920,
+          "app_rss_mib": 36.1,
+          "gpu_vram_used_mib": 4186
+        },
+        "after": {
+          "at": "2026-11-27T16:23:31+08:00",
+          "llm_pid": 31192,
+          "llm_rss_kb": 3283496,
+          "llm_rss_mib": 3206.5,
+          "app_pid": 33690,
+          "app_rss_kb": 36920,
+          "app_rss_mib": 36.1,
+          "gpu_vram_used_mib": 4186
+        },
+        "during_peaks": {
+          "sample_count": 4,
+          "sample_interval_sec": 1.0,
+          "llm_rss_peak_mib": 3206.5,
+          "app_rss_peak_mib": 36.1,
+          "gpu_vram_peak_mib": 4186
+        }
+      }
+    },
+    {
+      "label": "concurrency-8",
+      "concurrency": 8,
+      "requests": 64,
+      "wall_seconds": 9.8825,
+      "throughput_rps": 6.476,
+      "success": 64,
+      "failed": 0,
+      "ok_ratio": 1.0,
+      "http_status_counts": {
+        "200": 64
+      },
+      "reply_nonempty_count": 64,
+      "latency_seconds": {
+        "min": 0.187,
+        "avg": 1.1691,
+        "p50": 1.2292,
+        "p95": 1.2525,
+        "p99": 1.2632,
+        "max": 1.2773,
+        "per_request": [
+          0.187,
+          0.3398,
+          0.4938,
+          0.6531,
+          0.8032,
+          0.9644,
+          1.1223,
+          1.2773,
+          1.2458,
+          1.2415,
+          1.2426,
+          1.239,
+          1.2363,
+          1.234,
+          1.2291,
+          1.2331,
+          1.2281,
+          1.2338,
+          1.2346,
+          1.2355,
+          1.2362,
+          1.2442,
+          1.247,
+          1.2515,
+          1.2543,
+          1.2527,
+          1.2517,
+          1.2511,
+          1.2549,
+          1.2447,
+          1.2392,
+          1.2301,
+          1.2297,
+          1.2288,
+          1.2255,
+          1.2206,
+          1.2176,
+          1.2174,
+          1.2175,
+          1.2165,
+          1.2176,
+          1.2152,
+          1.2198,
+          1.2268,
+          1.2286,
+          1.2331,
+          1.2358,
+          1.2363,
+          1.2321,
+          1.2319,
+          1.2293,
+          1.2273,
+          1.2252,
+          1.221,
+          1.2219,
+          1.2247,
+          1.2259,
+          1.2304,
+          1.2312,
+          1.228,
+          1.2263,
+          1.2227,
+          1.2182,
+          1.2103
+        ]
+      },
+      "errors": [],
+      "sample_reply": "",
+      "resources": {
+        "before": {
+          "at": "2026-11-27T16:23:31+08:00",
+          "llm_pid": 31192,
+          "llm_rss_kb": 3283496,
+          "llm_rss_mib": 3206.5,
+          "app_pid": 33690,
+          "app_rss_kb": 36920,
+          "app_rss_mib": 36.1,
+          "gpu_vram_used_mib": 4186
+        },
+        "after": {
+          "at": "2026-11-27T16:23:41+08:00",
+          "llm_pid": 31192,
+          "llm_rss_kb": 3283512,
+          "llm_rss_mib": 3206.6,
+          "app_pid": 33690,
+          "app_rss_kb": 36932,
+          "app_rss_mib": 36.1,
+          "gpu_vram_used_mib": 4186
+        },
+        "during_peaks": {
+          "sample_count": 9,
+          "sample_interval_sec": 1.0,
+          "llm_rss_peak_mib": 3206.6,
+          "app_rss_peak_mib": 36.1,
+          "gpu_vram_peak_mib": 4186
+        }
+      }
+    }
+  ],
+  "resources": {
+    "pids": {
+      "llm": 31192,
+      "app": 33690
+    },
+    "note": "RSS 取自 ps -o rss=；VRAM 取自 nvidia-smi memory.used，無 nvidia-smi 時為 null。尖峰值為背景取樣。app PID 為 python3 app.py 本體，不含啟動用 bash wrapper。",
+    "final": {
+      "at": "2026-11-27T16:23:41+08:00",
+      "llm_pid": 31192,
+      "llm_rss_kb": 3283512,
+      "llm_rss_mib": 3206.6,
+      "app_pid": 33690,
+      "app_rss_kb": 36932,
+      "app_rss_mib": 36.1,
+      "gpu_vram_used_mib": 4186
+    }
+  },
+  "log_check": {
+    "app_log": {
+      "path": "/home/sam/商城/logs/app-local-llm.log",
+      "start_line": 174,
+      "end_line": 297,
+      "new_lines": 123,
+      "counts": {
+        "http_500": 0,
+        "traceback": 0,
+        "connection_error": 0
+      },
+      "samples": []
+    },
+    "llm_log": {
+      "path": "/home/sam/opencode-work/quantum-llm/serve-local-mall.log",
+      "start_line": 1423,
+      "end_line": 2623,
+      "new_lines": 1200,
+      "counts": {
+        "http_500": 0,
+        "traceback": 0,
+        "connection_error": 0
+      },
+      "samples": []
+    }
+  },
+  "summary": {
+    "total_requests": 120,
+    "total_success": 120,
+    "total_failed": 0,
+    "overall_ok_ratio": 1.0,
+    "all_levels_ok": true,
+    "global_latency_seconds": {
+      "min": 0.1412,
+      "avg": 0.834,
+      "p50": 0.7282,
+      "p95": 1.2511,
+      "p99": 1.2548,
+      "max": 1.2773
+    },
+    "p50_ratio_last_over_concurrency_1": 7.765,
+    "log_error_hits": 0
+  },
+  "conclusion": "全部梯度成功、無錯誤日誌命中：商城→本地 LLM 路徑在測試梯度內可用。",
+  "caveats": [
+    "此測試只量測可用性與延遲，不代表回答正確；domain 正確性另見 docs/llm-domain-crosscheck.json（3/5）。",
+    "POST /api/llm/chat 需要 XSRF；token 只在記憶體中使用，未寫入報告。",
+    "llama-server 以 -np 1 啟動，較高併發會在單一 slot 排隊，吞吐不代表多實例能力。",
+    "本機 8002/8888 設定僅供本機驗證，不影響 box 部署（box 仍用 11434，且無 Ollama）。",
+    "未包含 COOKIE_SECRET、API key、token 或任何秘密值；.env 未讀取內容。"
+  ]
+}

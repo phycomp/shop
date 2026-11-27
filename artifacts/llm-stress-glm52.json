@@ -1,0 +1,42 @@
+{
+  "verified_at": "2026-11-27T07:55:00Z",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "engine": "colibri ./coli serve --model /mnt/d/sam/colibri/models/glm52_i4 --ram 13 --ctx 1024 --ngen 16 --effort minimal --no-think",
+  "env_flags": "COLI_RAM_OVERCOMMIT=1 KVB_FLASH_MB=512 KVB_TILE_MB=256",
+  "model_id": "glm-5.2-colibri",
+  "connectivity": {
+    "health": 200,
+    "models": 200,
+    "note": "HTTP 層可連線，但不代表可完成 chat completion"
+  },
+  "adapter_verification": {
+    "adapter": "services/llm.py chat()",
+    "prompt": "只回覆 OK",
+    "env": {
+      "LLM_BASE_URL": "http://127.0.0.1:8000/v1",
+      "LLM_MODEL": "glm-5.2-colibri",
+      "LLM_API_STYLE": "auto",
+      "LLM_MAX_TOKENS": 160,
+      "LLM_TIMEOUT_SEC": 300
+    },
+    "cases": [
+      {"case": "smoke", "elapsed_sec": 300.07, "ok": false, "api_style": "openai", "model": null, "reply": "", "error": "LLM 連線失敗：Timeout during request"},
+      {"case": "concurrency-2 #1", "elapsed_sec": 300.05, "ok": false, "api_style": "openai", "model": null, "reply": "", "error": "LLM 連線失敗：Timeout during request"},
+      {"case": "concurrency-2 #2", "elapsed_sec": 300.05, "ok": false, "api_style": "openai", "model": null, "reply": "", "error": "LLM 連線失敗：Timeout during request"}
+    ],
+    "result": "FAIL — 3/3 請求在 300s client timeout 到期，無任何回覆"
+  },
+  "engine_log_evidence": [
+    "[prefill] layer 41/78 · 141 token · +367.08s",
+    "[prefill] layer 45/78 · 141 token · +404.65s",
+    "[prefill] layer 49/78 · 141 token · +445.72s",
+    "[prefill] layer 53/78 · 141 token · +488.08s",
+    "[prefill] layer 57/78 · 141 token · +531.92s",
+    "[api] Request timed out: TimeoutError('timed out')"
+  ],
+  "prior_attempt": "tests/stress_llm.py 先前於 prefill 約 173s 時 engine shutdown（colibri engine is shutting down / HTTP 500），未產生報告",
+  "resource_warning": "projected peak 19.5 GB is 6.5 GB OVER the budget（13GB RAM + 4GB swap）；prefill 慢且易被 OOM/重啟中斷",
+  "conclusion": "不可用 — 141 token 的 prefill 在 531s 後仍只到 57/78 層，client 300s timeout 全數觸發。即使調高 timeout 也需 >10 分鐘/請求，不適合商城同步 chat 端點。",
+  "decision": "不接入商城。備援候選需先換更小模型／更多 VRAM-offload／更短 prompt 重新評測，否則維持 qiskit-granite 為唯一建議後端。",
+  "cleanup": "卡住的測試 client（PID 25285/25286）已 TERM；glm52 engine（PID 24443）保留但空轉，部署時不要依賴此 port"
+}
