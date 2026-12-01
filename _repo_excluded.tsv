@@ -1,0 +1,25 @@
+path	size	reason	backup
+.env	275	機密：本機環境變數（含 COOKIE_SECRET 等），不得入 repo	本機唯一，勿刪；依 .env.example 重建欄位
+data/mall.db	94208	執行期資料庫（SQLite），含本機/執行資料	本機唯一，勿刪；可由 scripts/backup.sh 備份
+logs/app-local-llm.log	41804	雜物：*.log（日誌）	由工具重建
+__pycache__/	12984	雜物：__pycache__（Python bytecode 快取）	由工具重建
+config/__pycache__/	12692	雜物：__pycache__（Python bytecode 快取）	由工具重建
+handlers/__pycache__/	66998	雜物：__pycache__（Python bytecode 快取）	由工具重建
+models/__pycache__/	31623	雜物：__pycache__（Python bytecode 快取）	由工具重建
+services/__pycache__/	41343	雜物：__pycache__（Python bytecode 快取）	由工具重建
+ui_modules/__pycache__/	8300	雜物：__pycache__（Python bytecode 快取）	由工具重建
+.pytest_cache/	1710	雜物：.pytest_cache（測試快取）	由工具重建
+artifacts/chunk-aa	16000	雜物：本機打包分塊暫存	由打包程序產生
+artifacts/chunk-ab	16000	雜物：本機打包分塊暫存	由打包程序產生
+artifacts/chunk-ac	16000	雜物：本機打包分塊暫存	由打包程序產生
+artifacts/chunk-ad	16000	雜物：本機打包分塊暫存	由打包程序產生
+artifacts/chunk-ae	16000	雜物：本機打包分塊暫存	由打包程序產生
+artifacts/chunk-af	16000	雜物：本機打包分塊暫存	由打包程序產生
+artifacts/chunk-ag	16000	雜物：本機打包分塊暫存	由打包程序產生
+artifacts/chunk-ah	16000	雜物：本機打包分塊暫存	由打包程序產生
+artifacts/chunk-ai	16000	雜物：本機打包分塊暫存	由打包程序產生
+artifacts/chunk-aj	16000	雜物：本機打包分塊暫存	由打包程序產生
+artifacts/chunk-ak	3496	雜物：本機打包分塊暫存	由打包程序產生
+artifacts/http-server.log	326	雜物：*.log（日誌）	由工具重建
+artifacts/mall-runtime.b64	163496	雜物：本機打包 base64 暫存	由打包程序產生
+artifacts/mall-runtime.tar.gz	122621	雜物：本機打包 tarball 暫存	由打包程序產生

@@ -13,11 +13,13 @@ def create_product(
     stock,
     faith_discount=0.0,
     image_url=None,
+    model_url="",
+    model_format="",
 ):
     conn = get_conn()
     cur = conn.execute(
-        """INSERT INTO products (seller_id,title,description,category,product_type,price,stock,faith_discount,image_url)
-           VALUES (?,?,?,?,?,?,?,?,?)""",
+        """INSERT INTO products (seller_id,title,description,category,product_type,price,stock,faith_discount,image_url,model_url,model_format)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
         (
             seller_id,
             title,
@@ -28,6 +30,8 @@ def create_product(
             stock,
             faith_discount,
             image_url,
+            model_url,
+            model_format,
         ),
     )
     conn.commit()
@@ -39,7 +43,7 @@ def create_product(
 def get_product(pid):
     conn = get_conn()
     row = conn.execute(
-        "SELECT p.*, u.username as seller_name FROM products p JOIN users u ON p.seller_id=u.id WHERE p.id=?",
+        "SELECT p.*, u.username as seller_name FROM products p LEFT JOIN users u ON p.seller_id=u.id WHERE p.id=?",
         (pid,),
     ).fetchone()
     conn.close()
@@ -48,7 +52,7 @@ def get_product(pid):
 
 def list_products(active_only=True, category=None, seller_id=None, product_type=None):
     conn = get_conn()
-    q = "SELECT p.*, u.username as seller_name FROM products p JOIN users u ON p.seller_id=u.id WHERE 1=1"
+    q = "SELECT p.*, u.username as seller_name FROM products p LEFT JOIN users u ON p.seller_id=u.id WHERE 1=1"
     args = []
     if active_only:
         q += " AND p.is_active=1"

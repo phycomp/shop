@@ -64,6 +64,8 @@ def init_db():
         compliance_note TEXT,
         is_active INTEGER DEFAULT 0,
         image_url TEXT,
+        model_url TEXT,
+        model_format TEXT,
         created_at TEXT DEFAULT (datetime('now')),
         FOREIGN KEY (seller_id) REFERENCES users(id)
     );
@@ -183,6 +185,8 @@ def _ensure_columns():
         ("products", "ai_score", "REAL DEFAULT 0"),
         ("products", "ai_note", "TEXT DEFAULT ''"),
         ("products", "source", "TEXT DEFAULT 'manual'"),
+        ("products", "model_url", "TEXT DEFAULT ''"),
+        ("products", "model_format", "TEXT DEFAULT ''"),
         ("users", "is_admin", "INTEGER DEFAULT 0"),
     ]
     for table, column, ddl in wanted:

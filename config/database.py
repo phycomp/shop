@@ -31,12 +31,33 @@ def _path_from_url(database_url: str | None) -> str | None:
     return None
 
 
+def migrate_3d_columns(db_path=None):
+    """冪等 migration：為 products 補上 3D 模型欄位（缺才 ALTER TABLE）。"""
+    import sqlite3
+
+    path = db_path or _DEFAULT_PATH
+    conn = sqlite3.connect(path)
+    try:
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(products)")}
+        wanted = [
+            ("model_url", "TEXT DEFAULT ''"),
+            ("model_format", "TEXT DEFAULT ''"),
+        ]
+        for col, ddl in wanted:
+            if col not in cols:
+                conn.execute(f"ALTER TABLE products ADD COLUMN {col} {ddl}")
+        conn.commit()
+    finally:
+        conn.close()
+
+
 def init_db(database_url=None):
     """初始化資料表並回傳 engine shim。"""
     path = _path_from_url(database_url) or _DEFAULT_PATH
     # models.db 在 import 時已從 config.DB_PATH 固定路徑；
     # 若傳入不同 SQLite 路徑，以環境變數覆寫後才會生效（需重啟程序）。
     _init_db()
+    migrate_3d_columns(path)
     return _Engine(path)
 
 

@@ -23,6 +23,15 @@
   <label>庫存 <input name="stock" type="number" value="{{ product['stock'] if product else 0 }}"></label>
   <label>信仰折扣(%) <input name="faith_discount" type="number" step="0.1" value="{{ product['faith_discount'] if product else 0 }}"></label>
   <label>圖片URL <input name="image_url" value="{{ product.get('image_url','') if product else '' }}"></label>
+  <label>3D 模型URL <input name="model_url" value="{{ product.get('model_url','') if product else '' }}" placeholder="/static/models/xxx.glb"></label>
+  <label>模型格式
+    <select name="model_format">
+      {% set mf = (product.get('model_format','') if product else '') %}
+      <option value="" {% if not mf %}selected{% end %}>無</option>
+      <option value="glb" {% if mf=='glb' %}selected{% end %}>glb</option>
+      <option value="gltf" {% if mf=='gltf' %}selected{% end %}>gltf</option>
+    </select>
+  </label>
   <button type="submit">提交 (AI 審核)</button>
 </form>
 {% end %}

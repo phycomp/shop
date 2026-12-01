@@ -55,6 +55,8 @@ class ProductCreateHandler(BaseHandler):
         stock = int(self.get_argument("stock", "0"))
         faith_discount = float(self.get_argument("faith_discount", "0"))
         image_url = self.get_argument("image_url", "")
+        model_url = self.get_argument("model_url", "")
+        model_format = self.get_argument("model_format", "")
         pid = create_product(
             u["id"],
             title,
@@ -65,6 +67,8 @@ class ProductCreateHandler(BaseHandler):
             stock,
             faith_discount,
             image_url,
+            model_url=model_url,
+            model_format=model_format,
         )
         # AI compliance review
         prod = {
@@ -111,6 +115,8 @@ class ProductEditHandler(BaseHandler):
             "stock": int(self.get_argument("stock", "0")),
             "faith_discount": float(self.get_argument("faith_discount", "0")),
             "image_url": self.get_argument("image_url", ""),
+            "model_url": self.get_argument("model_url", ""),
+            "model_format": self.get_argument("model_format", ""),
         }
         before = dict(p)
         update_product(int(pid), **fields)
