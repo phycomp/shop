@@ -22,11 +22,15 @@ def register_referral(referrer_code, new_user_id):
     return True
 
 
-def recommended_products(user):
-    """Simple recommendation: faithful users see faith-discounted items first."""
+def recommended_products(user, category=None):
+    """Simple recommendation: faithful users see faith-discounted items first.
+
+    虔城宗教信徒商城預設僅呈現 religious 類別（多商城重構後，其餘類別
+    移至獨立商城：3D模型商城 / 量子產品商城 / 藥物醫療商城）。
+    """
     from models.product import list_products
 
-    prods = list_products(active_only=True)
+    prods = list_products(active_only=True, category=category)
     if user and user.get("faith_verified"):
         prods.sort(key=lambda p: (-(p.get("faith_discount") or 0), -p.get("id", 0)))
     else:

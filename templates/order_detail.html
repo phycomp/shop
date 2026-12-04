@@ -4,6 +4,9 @@
 <h2>訂單 #{{ order['id'] }}</h2>
 <p>狀態: {{ order['status'] }} · 付款: {{ order.get('payment_provider') }} · ref: {{ order.get('payment_ref') }}</p>
 <p>總金額: NT$ {{ '%.0f' % order['total'] }}</p>
+{% if order['status'] in ('pending','awaiting_payment') and user and user['id']==order['buyer_id'] %}
+<p><a href="/payment/{{ order['id'] }}">前往付款 →</a></p>
+{% end %}
 <table class="table">
   <tr><th>商品</th><th>數量</th><th>單價</th></tr>
   {% for it in order['items'] %}

@@ -8,7 +8,7 @@
   <label>描述 <textarea name="description">{{ product['description'] if product else '' }}</textarea></label>
   <label>分類
     <select name="category">
-      {% for c in ['religious','service','food','travel','general'] %}
+      {% for c in ['religious'] %}
       <option value="{{ c }}" {% if product and product.get('category')==c %}selected{% end %}>{{ c }}</option>
       {% end %}
     </select>

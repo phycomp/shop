@@ -61,6 +61,10 @@ from handlers.payment import (
     PaymentMethodsHandler,
     PaymentWebhookHandler,
     PaymentMockHandler,
+    PayPalWebhookHandler,
+    ECPayCallbackHandler,
+    PaymentPageHandler,
+    PaymentInitiateHandler,
 )
 
 
@@ -112,7 +116,11 @@ def make_app():
             # 金流 webhook / 查詢
             (r"/api/payment/methods", PaymentMethodsHandler),
             (r"/api/payment/webhook", PaymentWebhookHandler),
+            (r"/api/payment/webhook/paypal", PayPalWebhookHandler),
+            (r"/api/payment/ecpay/callback", ECPayCallbackHandler),
             (r"/api/payment/mock/(\d+)", PaymentMockHandler),
+            (r"/payment/(\d+)", PaymentPageHandler),
+            (r"/payment/(\d+)/pay", PaymentInitiateHandler),
             (r"/health", HealthHandler),
             (r"/metrics", MetricsHandler),
         ],

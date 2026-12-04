@@ -12,7 +12,10 @@ from models.transaction import log_audit
 
 class ProductListHandler(BaseHandler):
     def get(self):
+        # 虔城宗教信徒商城：未指定分類時預設僅 religious
         category = self.get_argument("category", None)
+        if not category:
+            category = "religious"
         ptype = self.get_argument("type", None)
         prods = list_products(active_only=True, category=category, product_type=ptype)
         self.render_page(

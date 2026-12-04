@@ -10,6 +10,20 @@
 
 import os
 
+# 簡單 .env 載入（不覆蓋既有環境變數）
+try:
+    _env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
+    if os.path.exists(_env_path):
+        with open(_env_path, encoding="utf-8") as _f:
+            for _line in _f:
+                _line = _line.strip()
+                if not _line or _line.startswith("#") or "=" not in _line:
+                    continue
+                _k, _v = _line.split("=", 1)
+                os.environ.setdefault(_k.strip(), _v.strip())
+except Exception:
+    pass
+
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 DB_PATH = os.environ.get("DB_PATH", os.path.join(DATA_DIR, "mall.db"))
@@ -75,6 +89,11 @@ LLM_MAX_TOKENS = int(os.environ.get("LLM_MAX_TOKENS", "256"))
 # 金流（金鑰一律由環境變數提供，不得寫入程式碼或 repo）
 STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY", "")
 STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
+
+# PayPal
+PAYPAL_CLIENT_ID = os.environ.get("PAYPAL_CLIENT_ID", "")
+PAYPAL_CLIENT_SECRET = os.environ.get("PAYPAL_CLIENT_SECRET", "")
+PAYPAL_MODE = os.environ.get("PAYPAL_MODE", "sandbox")  # sandbox | live
 LINEPAY_CHANNEL_ID = os.environ.get("LINEPAY_CHANNEL_ID", "")
 LINEPAY_CHANNEL_SECRET = os.environ.get("LINEPAY_CHANNEL_SECRET", "")
 ECPAY_MERCHANT_ID = os.environ.get("ECPAY_MERCHANT_ID", "")
