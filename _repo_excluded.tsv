@@ -23,3 +23,4 @@ artifacts/chunk-ak	3496	雜物：本機打包分塊暫存	由打包程序產生
 artifacts/http-server.log	326	雜物：*.log（日誌）	由工具重建
 artifacts/mall-runtime.b64	163496	雜物：本機打包 base64 暫存	由打包程序產生
 artifacts/mall-runtime.tar.gz	122621	雜物：本機打包 tarball 暫存	由打包程序產生
+tests/__pycache__/	0	雜物：pytest bytecode 快取	由 pytest 重建
